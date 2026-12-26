@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAILED IT | AI Project Estimator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <span class="nail">🔨</span>
+                <h1>NAILED IT</h1>
+                <span class="badge">AI ESTIMATOR</span>
+            </div>
+            <p class="tagline">Instant, accurate project estimates powered by construction intelligence</p>
+        </header>
+
+        <main class="main">
+            <div class="estimator-card">
+                <div class="step" id="step1">
+                    <h2>What are you building?</h2>
+                    <div class="project-types">
+                        <button class="type-btn" data-type="deck">Deck / Patio</button>
+                        <button class="type-btn" data-type="remodel">Kitchen Remodel</button>
+                        <button class="type-btn" data-type="bathroom">Bathroom Remodel</button>
+                        <button class="type-btn" data-type="roofing">Roofing</button>
+                        <button class="type-btn" data-type="addition">Home Addition</button>
+                        <button class="type-btn" data-type="siding">Siding / Exterior</button>
+                    </div>
+                </div>
+
+                <div class="step hidden" id="step2">
+                    <h2>Project Details</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Square Footage</label>
+                            <input type="number" id="sqft" placeholder="e.g. 400" min="50" max="10000">
+                        </div>
+                        <div class="field">
+                            <label>Material Quality</label>
+                            <select id="quality">
+                                <option value="economy">Economy</option>
+                                <option value="standard" selected>Standard</option>
+                                <option value="premium">Premium</option>
+                                <option value="luxury">Luxury</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Location (affects labor)</label>
+                            <select id="location">
+                                <option value="midwest">Midwest</option>
+                                <option value="south">South</option>
+                                <option value="northeast" selected>Northeast</option>
+                                <option value="west">West Coast</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Timeline Preference</label>
+                            <select id="timeline">
+                                <option value="flexible">Flexible</option>
+                                <option value="standard" selected>Standard (4-8 weeks)</option>
+                                <option value="rush">Rush (ASAP)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="calculateBtn">Generate AI Estimate</button>
+                    <button class="btn-secondary" id="backBtn">← Back</button>
+                </div>
+
+                <div class="step hidden" id="results">
+                    <h2>Your AI Estimate</h2>
+                    <div class="estimate-summary">
+                        <div class="total">
+                            <span class="label">Estimated Total</span>
+                            <span class="amount" id="totalAmount">$0</span>
+                        </div>
+                        <div class="range">
+                            <span id="rangeText">Range: $0 - $0</span>
+                        </div>
+                        <div class="confidence">
+                            <span>AI Confidence: </span>
+                            <div class="bar"><div class="fill" id="confidenceBar"></div></div>
+                            <span id="confidenceText">85%</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown">
+                        <h3>Cost Breakdown</h3>
+                        <div class="breakdown-item"><span>Materials</span><span id="materialsCost">$0</span></div>
+                        <div class="breakdown-item"><span>Labor</span><span id="laborCost">$0</span></div>
+                        <div class="breakdown-item"><span>Permits & Fees</span><span id="permitsCost">$0</span></div>
+                        <div class="breakdown-item"><span>Contingency (10%)</span><span id="contingencyCost">$0</span></div>
+                    </div>
+
+                    <div class="ai-insight">
+                        <h3>AI Insight</h3>
+                        <p id="aiInsight">Analyzing market rates...</p>
+                    </div>
+
+                    <div class="cta">
+                        <h3>Ready to move forward?</h3>
+                        <p>Get a detailed quote + free consultation from a Nailed It pro.</p>
+                        <form id="leadForm">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                            <input type="email" id="email" placeholder="Email" required>
+                            <input type="tel" id="phone" placeholder="Phone (optional)">
+                            <button type="submit" class="btn-primary">Get My Detailed Quote</button>
+                        </form>
+                        <p class="success hidden" id="successMsg">Boom! Check your email — a Nailed It specialist will hit you up within 24 hours.</p>
+                    </div>
+
+                    <button class="btn-secondary" id="newEstimate">New Estimate</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 NAILED IT • Built for revenue. Estimates are ballpark — final pricing after site visit.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
